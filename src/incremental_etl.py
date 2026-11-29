@@ -44,10 +44,10 @@ sys.excepthook = log_unhandled_error
 
 
 db_config = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "ecommerce_pipeline_db",
-    "user": "postgres",
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", "5432")),
+    "dbname": os.getenv("DB_NAME", "ecommerce_pipeline_db"),
+    "user": os.getenv("DB_USER", "postgres"),
     "password": os.environ["PG_PASSWORD"]
 }
 

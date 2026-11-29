@@ -209,3 +209,64 @@ of E-commerce sales performance.
 
 The dashboard is available in:
 `dashboards/Ecommerce_Sales_Dashboard.pbix`
+
+
+
+## Docker & Containerization
+
+The project uses Docker Compose to provide an isolated
+and reproducible data engineering environment.
+
+### Architecture
+
+- PostgreSQL 16 container for OLTP and Data Warehouse.
+- Python 3.12 container for incremental ETL processing.
+- Docker network for communication between services.
+- Named volume (pgdata) for persistent database storage.
+- Bind mount for persistent ETL logs.
+- Environment variables for database configuration.
+- PostgreSQL healthcheck for database readiness.
+
+### Run the project
+
+Build the ETL image:
+
+```bash
+docker compose build python_etl
+```
+
+Start PostgreSQL:
+
+```bash
+docker compose up -d postgres_db
+```
+
+Initialize or restore the database before running the ETL
+if the PostgreSQL volume is new.
+
+Run the incremental ETL:
+
+```bash
+docker compose run --rm python_etl
+```
+
+Check container status:
+
+```bash
+docker compose ps -a
+```
+
+Stop and remove containers while preserving data:
+
+```bash
+docker compose down
+```
+
+### Validation
+
+- Database backup and restore tested.
+- Python-to-PostgreSQL connectivity validated.
+- Incremental extraction and UPSERT tested.
+- Watermark updates validated.
+- PostgreSQL healthcheck configured.
+- Data persistence after container recreation validated.

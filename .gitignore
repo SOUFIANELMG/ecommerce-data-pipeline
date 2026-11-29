@@ -22,3 +22,5 @@ logs/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+backups/
