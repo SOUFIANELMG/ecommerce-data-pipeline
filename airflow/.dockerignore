@@ -1,0 +1,15 @@
+# Secrets
+.env
+.env.*
+
+# Generated files
+logs/
+config/
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# Runtime-mounted directories
+dags/
+plugins/

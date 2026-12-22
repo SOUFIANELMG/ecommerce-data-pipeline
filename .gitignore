@@ -1,20 +1,33 @@
-
-# Python virtual environment
+# Python virtual environments
 .venv/
 venv/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Environment variables and passwords
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# ETL logs
+# ETL and Airflow logs
 logs/
 *.log
+
+# Airflow generated configuration
+/airflow/config/airflow.cfg
+/airflow/airflow.cfg
+/airflow/airflow.db
+/airflow/webserver_config.py
+
+# Airflow sensor input file
+/airflow/dags/orders.csv
+
+# Database backups
+backups/
+*.dump
+*.backup
 
 # Temporary files
 *.tmp
@@ -23,4 +36,10 @@ logs/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-backups/
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

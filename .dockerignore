@@ -1,27 +1,45 @@
-
-# Python virtual environment
+# Python environments
 .venv/
 venv/
 
 # Secrets
 .env
 .env.*
-!.env.example
+**/.env
+**/.env.*
 
 # Git
 .git/
+.gitignore
 
 # Python cache
-__pycache__/
-*.pyc
+**/__pycache__/
+**/*.pyc
+**/*.pyo
 
 # Logs
 logs/
-*.log
+**/*.log
 
-# Power BI files
-dashboards/
-*.pbix
+# Database backups
+backups/
+**/*.dump
+**/*.backup
 
-# Documentation screenshots
-docs/screenshots/
+# Power BI
+dashboard/
+**/*.pbix
+
+# Documentation
+Docs/
+README.md
+
+# Airflow environment
+airflow/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Windows automation
+*.bat
